@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SamaFood Manager</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css"/>
+  <link rel="stylesheet" href="styleDashboard.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+ <section class="vue page-connexion actif" data-vue="connexion">
+<div class="logo-samafood">
+  <img src="logo.png"/>
+</div>
+  <div class="carte-connexion">
+    <h1 class="titre-connexion">Connexion</h1>
+    <p class="sous-titre-connexion">Accédez à votre espace SamaFood</p>
+
+    <form id="formulaire-connexion" novalidate>
+
+      <div class="champ-formulaire">
+        <label class="etiquette-champ" for="connexion-email">Adresse Email</label>
+        <div class="boite-saisie">
+          <span class="icone-champ"><i class="fa-regular fa-envelope"></i></span>
+          <input id="connexion-email" type="email" placeholder="exemple@samafood.sn" autocomplete="email"/>
+        </div>
+      </div>
+
+      <div class="champ-formulaire">
+        <label class="etiquette-champ" for="connexion-mdp">Mot de passe</label>
+        <div class="boite-saisie">
+          <span class="icone-champ"><i class="fa-solid fa-lock"></i></span>
+          <input id="connexion-mdp" type="password" placeholder="••••••••" autocomplete="current-password"/>
+          <button type="button" class="bouton-oeil" aria-label="Afficher le mot de passe">
+            <i class="fa-regular fa-eye"></i>
+          </button>
+        </div>
+      </div>
+
+      <button type="submit" class="bouton-principal">
+        Se connecter
+        <i class="fa-solid fa-arrow-right"></i>
+      </button>
+
+      <a href="#" class="lien-inscription">S'inscrire ?</a>
+
+      <div class="separateur-ou"><span>ou</span></div>
+
+       <button type="button" class="bouton-acces bouton-acces-responsable">
+        <i class="fa-solid fa-shield-halved"></i>
+        Accès Responsable
+      </button>
+
+      <button type="button" class="bouton-acces bouton-acces-client">
+        <i class="fa-regular fa-user"></i>
+        Accès Client
+      </button> 
+
+    </form>
+  </div>
+</section>
+
+
+<section class="vue page-inscription" data-vue="inscription">
+  <div class="panneau-gauche">
+    <div class="fond-image">
+      <img src="/images/pizza.jpg" alt=""/>
+    </div>
+    <div class="fond-degrade"></div>
+
+    <div class="contenu-marque">
+      <div class="logo-marque">
+        <svg viewBox="0 0 22.5 30" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M11.25 0C11.25 0 4.5 7.5 4.5 15C4.5 18.9782 6.08035 22.7936 8.89340 25.6066C11.7064 28.4196 15.5218 30 19.5 30C17.3457 27.5625 16.875 24.375 17.8125 21.5625C18.75 18.75 20.625 17.8125 20.625 14.0625C20.625 10.3125 17.8125 7.03125 17.8125 7.03125C17.8125 7.03125 17.3438 10.7813 15 12.1875C14.0625 9.84375 14.0625 6.5625 11.25 0Z" fill="#FF7A00"/>
+        </svg>
+        <span class="nom-marque">SamaFood</span>
+      </div>
+
+      <div class="slogan-marque">
+        <h2>Votre meilleur coin !!</h2>
+        <p class="description-marque">Application pour commander votre meilleur plat !!</p>
+      </div>
+
+      <div class="carte-badge">
+        <div class="icone-badge">
+          <svg viewBox="0 0 22 21" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M11 0L13.4817 7.63729H21.5106L15.0145 12.3655L17.4962 20.0028L11 15.2746L4.50385 20.0028L6.98554 12.3655L0.489435 7.63729H8.5183L11 0Z" fill="#FF7A00"/>
+          </svg>
+        </div>
+        <div class="texte-badge">
+          <span class="etiquette-badge">Meilleur choix</span>
+          <span class="valeur-badge">1500+ Membres</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panneau-droit">
+    <div class="conteneur-formulaire">
+      <h2 class="titre-formulaire">Créer un compte</h2>
+
+      <div class="separateur-horizontal">
+        <hr class="ligne-separateur"/>
+        <div class="espace-separateur"></div>
+        <hr class="ligne-separateur"/>
+      </div>
+
+      <form id="formulaire-inscription" novalidate>
+
+        <div class="groupe-champ">
+          <label for="inscription-nom">Nom Complet</label>
+          <input id="inscription-nom" type="text" placeholder="Entrez votre nom au complet" autocomplete="name"/>
+        </div>
+
+        <div class="groupe-champ">
+          <label for="inscription-email">Adresse Email</label>
+          <input id="inscription-email" type="email" placeholder="votrenom@example.com" autocomplete="email"/>
+        </div>
+
+        <div class="groupe-champ">
+          <label for="inscription-telephone">Numéro de téléphone</label>
+          <div class="enveloppe-telephone">
+            <span class="prefixe-telephone">+221</span>
+            <input id="inscription-telephone" type="tel" placeholder="XX XXX XX XX" autocomplete="tel"/>
+          </div>
+        </div>
+
+        <div class="groupe-champ" style="margin-bottom: 0;">
+          <label for="inscription-mdp">Mot de passe</label>
+          <div class="enveloppe-motdepasse">
+            <input id="inscription-mdp" type="password" placeholder="" autocomplete="new-password"/>
+            <button type="button" class="bouton-visibilite" aria-label="Afficher le mot de passe">
+              <i class="fa-regular fa-eye"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="rangee-case-a-cocher">
+          <input type="checkbox" class="case-a-cocher" id="conditions-utilisation"/>
+          <label class="libelle-case" for="conditions-utilisation">
+            J'accepte les conditions d'utilisation
+          </label>
+        </div>
+
+        <button type="submit" class="bouton-creer-compte">Créer un compte</button>
+
+      </form>
+
+      <div class="pied-formulaire">
+        Tu as déjà un compte ?
+        <a href="#">Connecte-toi</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="vue tableau-bord-responsable" data-vue="dashboard-responsable">
+
+  <aside class="barre-laterale">
+    <div class="barre-laterale-logo">
+      <div class="nom-appli">SamaFood</div>
+      <div class="role-utilisateur">Admin</div>
+    </div>
+
+    <nav class="navigation-principale">
+      <div class="element-nav">
+        <i class="fa-solid fa-table-cells-large"></i>
+        Tableau de bord
+      </div>
+      <div class="element-nav">
+        <i class="fa-solid fa-utensils"></i>
+        Plats
+      </div>
+      <div class="element-nav">
+        <i class="fa-solid fa-cart-shopping"></i>
+        Commandes
+      </div>
+      <div class="element-nav">
+        <i class="fa-solid fa-boxes-stacked"></i>
+        Stocks
+      </div>
+      <div class="element-nav">
+        <i class="fa-solid fa-star"></i>
+        Avis Clients
+        <span class="badge-nav"></span>
+      </div>
+
+      <div class="separateur-nav"></div>
+
+      <div class="element-nav">
+        <i class="fa-solid fa-recycle"></i>
+        Anti-Gaspillage
+      </div>
+      <div class="element-nav actif-nav">
+        <i class="fa-solid fa-chart-line"></i>
+        Analyse Financière
+      </div>
+    </nav>
+
+    <div class="pied-barre-laterale">
+      <div class="element-nav-bas">
+        <i class="fa-solid fa-gear"></i>
+        Paramètres
+      </div>
+      <button class="bouton-nouvelle-commande">
+        <i class="fa-solid fa-plus"></i>
+        Nouvelle Commande
+      </button>
+      <div class="profil-utilisateur">
+        <div class="avatar-utilisateur">MF</div>
+        <div class="infos-profil">
+          <div class="nom-profil">Mame Fatou</div>
+          <div class="role-profil">Propriétaire</div>
+        </div>
+        <button class="bouton-deconnexion" title="Déconnexion" aria-label="Se déconnecter">
+          <i class="fa-solid fa-arrow-right-from-bracket"></i>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="contenu-principal-dashboard">
+
+    <header class="entete-dashboard">
+      <div class="barre-recherche-dashboard">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" placeholder="Rechercher des analyses…" aria-label="Rechercher"/>
+      </div>
+      <div class="controles-entete">
+        <div class="bascule-periode">
+          <button class="btn-periode actif-periode">Mensuel</button>
+          <button class="btn-periode inactif-periode">Trimestriel</button>
+        </div>
+        <div class="plage-date-dashboard">
+          <i class="fa-regular fa-calendar"></i>
+          Juin 2026 – Septembre 2026
+        </div>
+        <div class="bouton-cloche" role="button" tabindex="0" aria-label="Notifications">
+          <i class="fa-regular fa-bell"></i>
+          <span class="pastille-notif"></span>
+        </div>
+      </div>
+    </header>
+
+    <div class="zone-dashboard">
+
+      <div class="entete-section-dashboard">
+        <div>
+          <div class="titre-section-dashboard">Analyse Financière</div>
+          <div class="sous-titre-section-dashboard">Vue d'ensemble de la performance mensuelle de votre établissement.</div>
+        </div>
+        <button class="bouton-rapport">
+          <i class="fa-solid fa-arrow-trend-up" style="font-size:12px;color:#FFB68B;"></i>
+          Dépenses &amp; Rentabilité
+        </button>
+      </div>
+
+      <div class="grille-kpi">
+        <div class="carte-kpi">
+          <div class="entete-carte-kpi">
+            <div class="icone-kpi"><i class="fa-solid fa-cash-register"></i></div>
+            <div class="variation-kpi"><i class="fa-solid fa-arrow-trend-up" style="font-size:10px;"></i> +12.5%</div>
+          </div>
+          <div class="libelle-kpi">Chiffre d'Affaires</div>
+          <div>
+            <div class="valeur-kpi">4 850 000</div>
+            <div class="unite-kpi">FCFA</div>
+          </div>
+        </div>
+        <div class="carte-kpi">
+          <div class="entete-carte-kpi">
+            <div class="icone-kpi" style="background:rgba(239,68,68,0.1);border-color:rgba(239,68,68,0.2);color:#ef4444;"><i class="fa-solid fa-cart-flatbed"></i></div>
+            <div class="variation-kpi baisse"><i class="fa-solid fa-arrow-trend-up" style="font-size:10px;"></i> +4.2%</div>
+          </div>
+          <div class="libelle-kpi">Dépenses Totales</div>
+          <div>
+            <div class="valeur-kpi">2 120 000</div>
+            <div class="unite-kpi">FCFA</div>
+          </div>
+        </div>
+        <div class="carte-kpi">
+          <div class="entete-carte-kpi">
+            <div class="icone-kpi" style="background:rgba(34,197,94,0.1);border-color:rgba(34,197,94,0.2);color:#22c55e;"><i class="fa-solid fa-chart-pie"></i></div>
+            <div class="variation-kpi"><i class="fa-solid fa-arrow-trend-up" style="font-size:10px;"></i> +18.3%</div>
+          </div>
+          <div class="libelle-kpi">Marge Brute</div>
+          <div>
+            <div class="valeur-kpi">56.3%</div>
+          </div>
+        </div>
+        <div class="carte-kpi">
+          <div class="entete-carte-kpi">
+            <div class="icone-kpi" style="background:rgba(168,85,247,0.1);border-color:rgba(168,85,247,0.2);color:#c084fc;"><i class="fa-solid fa-sack-dollar"></i></div>
+            <div class="variation-kpi"><i class="fa-solid fa-arrow-trend-up" style="font-size:10px;"></i> +9.1%</div>
+          </div>
+          <div class="libelle-kpi">Bénéfice Net</div>
+          <div>
+            <div class="valeur-kpi">1 425 000</div>
+            <div class="unite-kpi">FCFA</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rangee-graphiques">
+        <div class="carte-graphique">
+          <div class="entete-graphique">
+            <div>
+              <div class="titre-graphique">Évolution Rentabilité</div>
+              <div class="sous-titre-graphique">Revenus vs. Dépenses (6 derniers mois)</div>
+            </div>
+            <div class="legende-graphique">
+              <div class="point-legende">
+                <div class="cercle-legende" style="background:#D4E4FA;"></div>
+                Revenus
+              </div>
+              <div class="point-legende">
+                <div class="cercle-legende" style="background:#FF7A00;"></div>
+                Dépenses
+              </div>
+            </div>
+          </div>
+          <div class="zone-graphique">
+            <canvas id="graphique-evolution"></canvas>
+          </div>
+        </div>
+
+        <div class="carte-graphique">
+          <div class="entete-graphique">
+            <div>
+              <div class="titre-graphique">Répartition des Coûts</div>
+            </div>
+          </div>
+          <div class="zone-donut">
+            <div class="conteneur-donut">
+              <canvas id="graphique-donut"></canvas>
+              <div class="label-centre-donut">
+                <span class="pourcentage-donut">100%</span>
+                <span class="texte-donut">Total Charges</span>
+              </div>
+            </div>
+            <div class="liste-repartition">
+              <div class="ligne-repartition">
+                <div class="point-repartition" style="background:#FF7A00;"></div>
+                <span class="nom-repartition">Ingrédients</span>
+                <span class="pourcent-repartition">55%</span>
+              </div>
+              <div class="ligne-repartition">
+                <div class="point-repartition" style="background:#3b82f6;"></div>
+                <span class="nom-repartition">Personnel</span>
+                <span class="pourcent-repartition">25%</span>
+              </div>
+              <div class="ligne-repartition">
+                <div class="point-repartition" style="background:#6b7280;"></div>
+                <span class="nom-repartition">Frais Fixes</span>
+                <span class="pourcent-repartition">20%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="carte-tableau">
+        <div class="entete-carte-tableau">
+          <div class="titre-tableau">Détails des Dépenses Mensuelles</div>
+          <button class="bouton-filtre">
+            <i class="fa-solid fa-sliders" style="font-size:11px;"></i>
+            Filtrer par Catégorie
+          </button>
+        </div>
+        <table class="tableau-depenses">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Fournisseur / Type</th>
+              <th>Catégorie</th>
+              <th>Montant</th>
+              <th>Statut</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <div class="date-tableau">4 juin</div>
+                <div class="date-annee-tableau">2026</div>
+              </td>
+              <td>
+                <div class="fournisseur-tableau">
+                  <div class="icone-fournisseur" style="background:rgba(34,197,94,0.12);">🥬</div>
+                  <span class="nom-fournisseur">Agro-Service Dakar</span>
+                </div>
+              </td>
+              <td><span class="badge-categorie badge-alimentaire">Alimentaire</span></td>
+              <td><span class="montant-tableau">450 000 FCFA</span></td>
+              <td><div class="statut-tableau statut-paye"><span class="pastille-statut"></span>Payé</div></td>
+              <td><button class="bouton-action-tableau" aria-label="Actions"><i class="fa-solid fa-ellipsis"></i></button></td>
+            </tr>
+            <tr>
+              <td>
+                <div class="date-tableau">08 Juin</div>
+                <div class="date-annee-tableau">2026</div>
+              </td>
+              <td>
+                <div class="fournisseur-tableau">
+                  <div class="icone-fournisseur" style="background:rgba(59,130,246,0.12);">⚡</div>
+                  <span class="nom-fournisseur">SENELEC</span>
+                </div>
+              </td>
+              <td><span class="badge-categorie badge-electricite">Électricité</span></td>
+              <td><span class="montant-tableau">125 000 FCFA</span></td>
+              <td><div class="statut-tableau statut-paye"><span class="pastille-statut"></span>Payé</div></td>
+              <td><button class="bouton-action-tableau" aria-label="Actions"><i class="fa-solid fa-ellipsis"></i></button></td>
+            </tr>
+            <tr>
+              <td>
+                <div class="date-tableau">12 juin</div>
+                <div class="date-annee-tableau">2026</div>
+              </td>
+              <td>
+                <div class="fournisseur-tableau">
+                  <div class="icone-fournisseur" style="background:rgba(168,85,247,0.12);">👥</div>
+                  <span class="nom-fournisseur">Salaires Staff (CDI)</span>
+                </div>
+              </td>
+              <td><span class="badge-categorie badge-personnel">Personnel</span></td>
+              <td><span class="montant-tableau">1 200 000 FCFA</span></td>
+              <td><div class="statut-tableau statut-en-cours"><span class="pastille-statut"></span>En Cours</div></td>
+              <td><button class="bouton-action-tableau" aria-label="Actions"><i class="fa-solid fa-ellipsis"></i></button></td>
+            </tr>
+            <tr>
+              <td>
+                <div class="date-tableau">20 juin</div>
+                <div class="date-annee-tableau">2026</div>
+              </td>
+              <td>
+                <div class="fournisseur-tableau">
+                  <div class="icone-fournisseur" style="background:rgba(245,158,11,0.12);">🔧</div>
+                  <span class="nom-fournisseur">Entretien Pro Dakar</span>
+                </div>
+              </td>
+              <td><span class="badge-categorie badge-maintenance">Maintenance</span></td>
+              <td><span class="montant-tableau">85 000 FCFA</span></td>
+              <td><div class="statut-tableau statut-paye"><span class="pastille-statut"></span>Payé</div></td>
+              <td><button class="bouton-action-tableau" aria-label="Actions"><i class="fa-solid fa-ellipsis"></i></button></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="pied-tableau">
+          <span class="info-pagination">Affichage de 1–4 sur 28 entrées</span>
+          <div class="controles-pagination">
+            <button class="btn-page" disabled style="color:rgba(224,192,175,0.35);cursor:default;" aria-label="Page précédente">
+              <i class="fa-solid fa-chevron-left" style="font-size:10px;"></i>
+            </button>
+            <button class="btn-page actif-page">1</button>
+            <button class="btn-page">2</button>
+            <button class="btn-page-plus" aria-label="Plus de pages">
+              <i class="fa-solid fa-plus" style="font-size:12px;"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</section>
+
+<!-- Dashboard Client -->
+<section class="vue dashboard-client" data-vue="dashboard-client">
+    <div class="conteneur-dashboard-client">
+        <div class="entete-client">
+            <div class="logo-client">SamaFood</div>
+            <button class="btn-deconnexion-client">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                Se déconnecter
+            </button>
+        </div>
+        <div class="message-bienvenue">
+            <h1>Bienvenue, <span id="client-nom">Client</span> !</h1>
+            <p>Votre espace client SamaFood est en cours de développement.</p>
+            <i class="fa-solid fa-utensils" style="font-size: 48px; color: #FF7A00; margin-top: 20px;"></i>
+        </div>
+    </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="scripts/utils.js"></script>
+<script src="scripts/auth.js"></script>
+<script src="scripts/navigation.js"></script>
+<script src="scripts/dashboard.js"></script>
+<script src="scripts/client.js"></script>
+<script src="scripts/main.js"></script>
+
+</body>
+</html>

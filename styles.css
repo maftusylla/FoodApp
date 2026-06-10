@@ -1,0 +1,751 @@
+
+    :root {
+      --couleur-fond:          #051424;
+      --couleur-panneau-droit: #1A3A5F;
+      --couleur-fond-input:    #122131;
+      --couleur-marque:        #FF7A00;
+      --couleur-marque-claire: #FFB68B;
+      --couleur-marque-overlay: rgba(255,122,0,0.2);
+      --couleur-texte-primaire:   #D4E4FA;
+      --couleur-texte-secondaire: #E0C0AF;
+      --couleur-texte-estompe:    rgba(224,192,175,0.5);
+      --couleur-texte-bouton:     #522300;
+      --couleur-bordure:          #584235;
+      --police-marque: 'Plus Jakarta Sans', sans-serif;
+      --police-corps:  'Inter', sans-serif;
+      --police-mono:   'JetBrains Mono', monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      font-family: 'Poppins', sans-serif;
+      background: #051424;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .vue {
+      display: none;
+      width: 100%;
+    }
+    .vue.actif {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .page-connexion {
+      min-height: 100vh;
+      padding: 40px 20px;
+      background-image: linear-gradient(
+        90deg,
+        rgb(7,16,39)   0%,
+        rgb(19,31,65)  50%,
+        rgb(16,26,51)  75%,
+        rgb(11,13,17)  100%
+      );
+    }
+
+    .logo-samafood {
+      width: 180px;
+      height: 190px;
+      position: relative;
+      flex-shrink: 0;
+    }
+    .logo-samafood img {
+      width: 182px;
+      height: 182px;
+      border-radius: 49px;
+      object-fit: cover;
+      position: absolute;
+      top: 0;
+      left: 0;
+      background-image: url('images/logo.png');
+      background-size: cover;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.45);
+    }
+
+    .carte-connexion {
+      width: 480px;
+      max-width: 480px;
+      background: #111827;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.05);
+      padding: 41px;
+      box-shadow: 0px 25px 50px -12px rgba(0,0,0,0.5);
+    }
+
+    .titre-connexion {
+      font-weight: 700;
+      font-size: 24px;
+      line-height: 32px;
+      color: #D4E4FA;
+      margin-bottom: 4px;
+    }
+    .sous-titre-connexion {
+      font-weight: 400;
+      font-size: 16px;
+      line-height: 24px;
+      color: rgba(224,192,175,0.8);
+      margin-bottom: 32px;
+    }
+
+    #formulaire-connexion {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .champ-formulaire {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: 100%;
+    }
+    .etiquette-champ {
+      font-weight: 500;
+      font-size: 12px;
+      line-height: 16px;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: #E0C0AF;
+    }
+
+    .boite-saisie {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      background: #0b0e14;
+      border: 1px solid #584235;
+      border-radius: 8px;
+      padding: 13px 17px;
+      width: 100%;
+      transition: border-color 0.18s;
+    }
+    .boite-saisie:focus-within { border-color: #FF7A00; }
+
+    .icone-champ {
+      color: #A78B7C;
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+      margin-right: 12px;
+      font-size: 16px;
+      width: 20px;
+      justify-content: center;
+    }
+    .boite-saisie input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 400;
+      font-size: 16px;
+      color: #E0C0AF;
+      padding: 0;
+    }
+    .boite-saisie input::placeholder { color: #584235; }
+
+    .bouton-oeil {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #584235;
+      display: flex;
+      align-items: center;
+      padding: 0;
+      margin-left: 8px;
+      font-size: 15px;
+      transition: color 0.15s;
+      flex-shrink: 0;
+    }
+    .bouton-oeil:hover { color: #A78B7C; }
+
+    .bouton-principal {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 16px;
+      background: #FF7A00;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 16px;
+      line-height: 24px;
+      color: #FFFFFF;
+      box-shadow:
+        0px 10px 15px -3px rgba(255,122,0,0.2),
+        0px 4px 6px -4px rgba(255,122,0,0.2);
+      transition: background 0.18s, transform 0.1s;
+    }
+    .bouton-principal:hover  { background: #e06c00; }
+    .bouton-principal:active { transform: scale(0.985); }
+
+    .lien-inscription {
+      text-align: center;
+      padding-top: 8px;
+      font-weight: 400;
+      font-size: 16px;
+      line-height: 24px;
+      color: #FFB68B;
+      text-decoration: none;
+      display: block;
+      transition: opacity 0.15s;
+      cursor: pointer;
+    }
+    .lien-inscription:hover { opacity: 0.8; }
+
+    .separateur-ou {
+      display: flex;
+      align-items: center;
+      width: 100%;
+    }
+    .separateur-ou::before,
+    .separateur-ou::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: #584235;
+    }
+    .separateur-ou span {
+      padding: 0 16px;
+      font-weight: 500;
+      font-size: 12px;
+      line-height: 16px;
+      color: #584235;
+    }
+
+    .bouton-acces {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      width: 100%;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 500;
+      font-size: 16px;
+      line-height: 24px;
+      transition: opacity 0.18s, transform 0.1s;
+    }
+    .bouton-acces:active { transform: scale(0.985); }
+    .bouton-acces:hover  { opacity: 0.88; }
+
+    .bouton-acces-responsable {
+      background: #1E3A8A;
+      border: none;
+      padding: 12px;
+      height: 52px;
+      color: #FFFFFF;
+    }
+    .bouton-acces-client {
+      background: transparent;
+      border: 1px solid #FF7A00;
+      padding: 13px;
+      height: 54px;
+      color: #FF7A00;
+    }
+    .bouton-acces i { font-size: 16px; }
+    .bouton-acces-responsable i { color: #FFFFFF; }
+    .bouton-acces-client i      { color: #FF7A00; }
+
+
+    .page-inscription {
+      width: 100%;
+      min-height: 100vh;
+      background: var(--couleur-fond);
+      align-items: stretch;
+    }
+    .page-inscription.actif {
+      display: flex;
+      flex-direction: row;
+    }
+
+    .panneau-gauche {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .fond-image {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    .fond-image img {
+      position: absolute;
+      top: 0;
+      left: -30%;
+      width: 160%;
+      height: 100%;
+      object-fit: cover;
+      mix-blend-mode: overlay;
+      opacity: 0.6;
+    }
+
+    .fond-degrade {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        #051424 0%,
+        rgba(5,20,36,0.2) 50%,
+        rgba(5,20,36,0) 100%
+      );
+    }
+
+    .contenu-marque {
+      position: relative;
+      z-index: 1;
+      max-width: 512px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .logo-marque {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .logo-marque svg {
+      width: 22.5px;
+      height: 30px;
+      color: var(--couleur-marque);
+      flex-shrink: 0;
+    }
+    .nom-marque {
+      font-family: var(--police-marque);
+      font-weight: 700;
+      font-size: 40px;
+      line-height: 48px;
+      letter-spacing: -0.8px;
+      color: var(--couleur-marque);
+      white-space: nowrap;
+    }
+
+    .slogan-marque {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      width: 413px;
+    }
+    .slogan-marque h2 {
+      font-family: var(--police-marque);
+      font-weight: 700;
+      font-size: 32px;
+      line-height: 40px;
+      color: var(--couleur-texte-primaire);
+      white-space: nowrap;
+    }
+    .description-marque {
+      font-family: var(--police-corps);
+      font-weight: 400;
+      font-size: 18px;
+      line-height: 28px;
+      color: rgba(224,192,175,0.8);
+      white-space: nowrap;
+    }
+
+    .carte-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      padding: 9px 25px 9px 9px;
+      border-radius: 12px;
+      background: rgba(22,27,38,0.6);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border: 1px solid rgba(255,255,255,0.04);
+      margin-top: 32px;
+    }
+    .icone-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 8px;
+      background: var(--couleur-marque-overlay);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .icone-badge svg {
+      width: 22px;
+      height: 21px;
+      color: var(--couleur-marque);
+    }
+    .texte-badge {
+      display: flex;
+      flex-direction: column;
+      width: 127px;
+    }
+    .etiquette-badge {
+      font-family: var(--police-mono);
+      font-weight: 500;
+      font-size: 12px;
+      line-height: 16px;
+      color: var(--couleur-marque-claire);
+      text-transform: uppercase;
+    }
+    .valeur-badge {
+      font-family: var(--police-corps);
+      font-weight: 600;
+      font-size: 16px;
+      line-height: 24px;
+      color: var(--couleur-texte-primaire);
+    }
+
+    .panneau-droit {
+      flex: 1;
+      background: var(--couleur-panneau-droit);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: auto;
+      min-height: 100vh;
+    }
+
+    .conteneur-formulaire {
+      width: 100%;
+      max-width: 448px;
+      padding: 56px 96px 48px 96px;
+    }
+
+    .titre-formulaire {
+      font-family: var(--police-marque);
+      font-weight: 700;
+      font-size: 32px;
+      line-height: 40px;
+      color: var(--couleur-texte-primaire);
+      text-align: center;
+    }
+
+    .separateur-horizontal {
+      display: flex;
+      align-items: center;
+      padding: 16px 0;
+    }
+    .ligne-separateur {
+      flex: 1;
+      border: none;
+      border-top: 1px solid var(--couleur-bordure);
+    }
+    .espace-separateur {
+      width: 32px;
+      height: 16px;
+    }
+
+    .groupe-champ {
+      position: relative;
+      height: 70px;
+      margin-bottom: 16px;
+    }
+    .groupe-champ label {
+      position: absolute;
+      top: 8px;
+      left: 4px;
+      transform: translateY(-50%);
+      font-family: var(--police-mono);
+      font-weight: 500;
+      font-size: 12px;
+      line-height: 16px;
+      color: var(--couleur-texte-secondaire);
+      white-space: nowrap;
+      z-index: 1;
+      pointer-events: none;
+    }
+    .groupe-champ input {
+      position: absolute;
+      top: 20px;
+      left: 0;
+      right: 0;
+      width: 100%;
+      background: var(--couleur-fond-input);
+      border: 1px solid var(--couleur-bordure);
+      border-radius: 8px;
+      padding: 15px 17px;
+      font-family: var(--police-corps);
+      font-size: 16px;
+      color: var(--couleur-texte-secondaire);
+      outline: none;
+      transition: border-color 0.18s;
+    }
+    .groupe-champ input:focus {
+      border-color: var(--couleur-marque);
+    }
+    .groupe-champ input::placeholder {
+      color: var(--couleur-texte-estompe);
+    }
+
+    .enveloppe-telephone {
+      position: absolute;
+      top: 20px;
+      left: 0;
+      right: 0;
+      background: var(--couleur-fond-input);
+      border: 1px solid var(--couleur-bordure);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      transition: border-color 0.18s;
+    }
+    .enveloppe-telephone:focus-within {
+      border-color: var(--couleur-marque);
+    }
+    .prefixe-telephone {
+      position: absolute;
+      left: 16px;
+      font-family: var(--police-corps);
+      font-weight: 400;
+      font-size: 16px;
+      line-height: 24px;
+      color: var(--couleur-texte-secondaire);
+      pointer-events: none;
+      white-space: nowrap;
+    }
+    .enveloppe-telephone input {
+      position: static;
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 15px 17px 15px 65px;
+      font-family: var(--police-corps);
+      font-size: 16px;
+      color: var(--couleur-texte-secondaire);
+      outline: none;
+    }
+    .enveloppe-telephone input::placeholder {
+      color: var(--couleur-texte-estompe);
+    }
+
+    .enveloppe-motdepasse {
+      position: absolute;
+      top: 20px;
+      left: 0;
+      right: 0;
+      background: var(--couleur-fond-input);
+      border: 1px solid var(--couleur-bordure);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      transition: border-color 0.18s;
+    }
+    .enveloppe-motdepasse:focus-within {
+      border-color: var(--couleur-marque);
+    }
+    .enveloppe-motdepasse input {
+      position: static;
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 15px 40px 15px 17px;
+      font-family: var(--police-corps);
+      font-size: 16px;
+      color: var(--couleur-texte-secondaire);
+      outline: none;
+    }
+    .enveloppe-motdepasse input::placeholder {
+      color: var(--couleur-texte-estompe);
+    }
+    .bouton-visibilite {
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--couleur-texte-secondaire);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      padding: 0;
+      transition: color 0.15s;
+      flex-shrink: 0;
+    }
+    .bouton-visibilite:hover { color: var(--couleur-marque); }
+
+    .rangee-case-a-cocher {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding-top: 8px;
+      margin-bottom: 16px;
+    }
+    .case-a-cocher {
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+      background: var(--couleur-fond-input);
+      border: 1px solid var(--couleur-bordure);
+      flex-shrink: 0;
+      margin-top: 1px;
+      cursor: pointer;
+      appearance: none;
+      -webkit-appearance: none;
+      transition: background 0.15s, border-color 0.15s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .case-a-cocher:checked {
+      background: var(--couleur-marque);
+      border-color: var(--couleur-marque);
+    }
+    .case-a-cocher:checked::after {
+      content: '';
+      display: block;
+      width: 9px;
+      height: 5px;
+      border-left: 2px solid #fff;
+      border-bottom: 2px solid #fff;
+      transform: rotate(-45deg) translateY(-1px);
+    }
+    .libelle-case {
+      font-family: var(--police-corps);
+      font-weight: 400;
+      font-size: 12px;
+      line-height: 15px;
+      color: var(--couleur-texte-secondaire);
+    }
+
+    .bouton-creer-compte {
+      width: 100%;
+      background: var(--couleur-marque);
+      border: none;
+      border-radius: 8px;
+      padding: 16px;
+      font-family: var(--police-corps);
+      font-weight: 700;
+      font-size: 18px;
+      line-height: 28px;
+      color: var(--couleur-texte-bouton);
+      text-align: center;
+      cursor: pointer;
+      box-shadow:
+        0px 10px 15px -3px rgba(255,122,0,0.2),
+        0px 4px 6px -4px rgba(255,122,0,0.2);
+      transition: opacity 0.15s ease, transform 0.1s;
+    }
+    .bouton-creer-compte:hover  { opacity: 0.9; }
+    .bouton-creer-compte:active { transform: scale(0.985); }
+
+    .pied-formulaire {
+      padding-top: 16px;
+      text-align: center;
+      font-family: var(--police-corps);
+      font-weight: 400;
+      font-size: 14px;
+      line-height: 20px;
+      color: var(--couleur-texte-secondaire);
+    }
+    .pied-formulaire a {
+      color: var(--couleur-marque);
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .pied-formulaire a:hover { text-decoration: underline; }
+
+
+.dashboard-client {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #051424 0%, #1A3A5F 100%);
+}
+
+.dashboard-client.actif {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.conteneur-dashboard-client {
+    background: rgba(10, 25, 41, 0.9);
+    backdrop-filter: blur(10px);
+    border-radius: 24px;
+    padding: 40px 60px;
+    text-align: center;
+    border: 1px solid rgba(255, 122, 0, 0.3);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.entete-client {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 32px;
+    background: rgba(5, 20, 36, 0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(255, 122, 0, 0.2);
+}
+
+.logo-client {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700;
+    font-size: 24px;
+    color: #FF7A00;
+}
+
+.btn-deconnexion-client {
+    background: rgba(255, 122, 0, 0.1);
+    border: 1px solid rgba(255, 122, 0, 0.3);
+    border-radius: 8px;
+    padding: 8px 20px;
+    color: #FF7A00;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.15s;
+}
+
+.btn-deconnexion-client:hover {
+    background: rgba(255, 122, 0, 0.2);
+    border-color: #FF7A00;
+    transform: scale(1.02);
+}
+
+.btn-deconnexion-client:active {
+    transform: scale(0.98);
+}
+
+.message-bienvenue h1 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 36px;
+    color: #D4E4FA;
+    margin-bottom: 16px;
+}
+
+.message-bienvenue h1 span {
+    color: #FF7A00;
+}
+
+.message-bienvenue p {
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    color: #E0C0AF;
+}
